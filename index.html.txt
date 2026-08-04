@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>craftmenwebz | Official Content Creator Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================== CSS VARIABLES & RESET ==================== */
+        :root {
+            --bg-main: #0b0c10;
+            --bg-card: #1f2833;
+            --text-main: #ffffff;
+            --text-muted: #c5c6c7;
+            --primary-accent: #FF0000;
+            --accent-glow: rgba(255, 0, 0, 0.4);
+            --glass-bg: rgba(15, 15, 20, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-family: 'Poppins', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ==================== GLASS-MORPHISM NAVBAR ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--primary-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            margin-top: 70px;
+            background: radial-gradient(circle at center, rgba(255,0,0,0.15) 0%, rgba(11,12,16,1) 70%);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-accent);
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-accent);
+            color: var(--text-main);
+            border: 2px solid var(--primary-accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-main);
+            color: var(--bg-main);
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        /* ==================== COMMON SECTION STYLES ==================== */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-accent);
+            margin: 0.5rem auto 0 auto;
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* ==================== VIDEOS SECTION ==================== */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-accent);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-info {
+            padding: 1.2rem;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== ABOUT & STATS SECTION ==================== */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary-accent);
+            transform: scale(1.05);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--primary-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--bg-main);
+            border: 1px solid var(--glass-border);
+            border-radius: 5px;
+            color: var(--text-main);
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: #050507;
+            padding: 3rem 2rem 1.5rem 2rem;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+        }
+
+        .social-icon:hover {
+            background: var(--primary-accent);
+            color: var(--text-main);
+            transform: translateY(-5px);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-main);
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">craftmen<span>webz</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero" onclick="toggleMenu()">Home</a></li>
+            <li><a href="#videos" onclick="toggleMenu()">Latest Videos</a></li>
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Welcome To <span>craftmenwebz</span></h1>
+            <p>Tech Enthusiast, Gamer, and Content Creator building tutorials, tech reviews, and gaming builds.</p>
+            <div class="hero-buttons">
+                <a href="#videos" class="btn btn-primary"><i class="fas fa-play"></i> Watch Latest</a>
+                <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope"></i> Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="videos">
+        <h2 class="section-title">Latest Videos</h2>
+        <div class="video-grid" id="videoGrid">
+            <p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Loading videos...</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About the Channel</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>Hey there! I'm craftmenwebz. On this channel, I dive deep into modern web development, gaming hardware, and tech setups. Whether you are looking for code walkthroughs or deep dives into gaming gear, you've come to the right place.</p>
+                <p>Subscribe and join the community to stay up to date with fresh technical content and gameplay insights delivered weekly!</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fab fa-youtube"></i>
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Subscribers</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-eye"></i>
+                    <span class="stat-number">1M+</span>
+                    <span class="stat-label">Total Views</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-video"></i>
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Videos Uploaded</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-gamepad"></i>
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Gamer Energy</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact Me</h2>
+        <form class="contact-form" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" class="form-control" placeholder="Business inquiries or questions..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://youtube.com" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+            <a href="https://twitter.com" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="https://discord.com" target="_blank" class="social-icon"><i class="fab fa-discord"></i></a>
+            <a href="https://instagram.com" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://github.com" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+        </div>
+        <p class="copyright">&copy; 2026 craftmenwebz. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Insert Channel ID here or fallback to a standard tech channel feed
+        const CHANNEL_ID = ''; 
+        // Fallback default feed URL if CHANNEL_ID is empty (uses Google Developers channel as placeholder)
+        const DEFAULT_RSS = 'https://www.youtube.com/feeds/videos.xml?channel_id=UC_x5XG1OV2P6uZZ5FSM9Ttw';
+        
+        const rssUrl = CHANNEL_ID 
+            ? `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}` 
+            : DEFAULT_RSS;
+
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+        // Mobile Navbar Toggle Functionality
+        function toggleMenu() {
+            const navLinks = id('navLinks');
+            const hamburger = id('hamburger').querySelector('i');
+            
+            navLinks.classList.toggle('active');
+            if(navLinks.classList.contains('active')) {
+                hamburger.classList.remove('fa-bars');
+                hamburger.classList.add('fa-times');
+            } else {
+                hamburger.classList.remove('fa-times');
+                hamburger.classList.add('fa-bars');
+            }
+        }
+
+        // Utility Helper
+        function id(elementId) {
+            return document.getElementById(elementId);
+        }
+
+        // Fetch YouTube Videos via rss2json API
+        async function fetchLatestVideos() {
+            const videoGrid = id('videoGrid');
+            try {
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                if (data.status === 'ok' && data.items && data.items.length > 0) {
+                    videoGrid.innerHTML = ''; // Clear loading state
+                    
+                    // Slice the top 3 latest items
+                    const latestThree = data.items.slice(0, 3);
+
+                    latestThree.forEach(item => {
+                        // Extract video ID from guid format (e.g. "yt:video:VIDEO_ID")
+                        const videoId = item.guid.split(':')[2] || item.guid;
+                        const pubDate = new Date(item.pubDate).toLocaleDateString();
+
+                        const videoCardHtml = `
+                            <div class="video-card">
+                                <div class="video-wrapper">
+                                    <iframe 
+                                        src="https://www.youtube.com/embed/${videoId}" 
+                                        title="${item.title}" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                                <div class="video-info">
+                                    <h3 class="video-title">${item.title}</h3>
+                                    <span class="video-date">Published on ${pubDate}</span>
+                                </div>
+                            </div>
+                        `;
+                        videoGrid.innerHTML += videoCardHtml;
+                    });
+                } else {
+                    videoGrid.innerHTML = '<p style="text-align: center; grid-column: 1/-1;">No videos found or failed to load RSS feed.</p>';
+                }
+            } catch (error) {
+                console.error('Error fetching YouTube RSS feed:', error);
+                videoGrid.innerHTML = '<p style="text-align: center; grid-column: 1/-1;">Error loading videos. Please check your network or Channel ID.</p>';
+            }
+        }
+
+        // Handle Contact Form Submit Placeholder
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for reaching out! Your message has been sent successfully.');
+            e.target.reset();
+        }
+
+        // Initialize script execution on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchLatestVideos();
+        });
+    </script>
+</body>
+</html>
